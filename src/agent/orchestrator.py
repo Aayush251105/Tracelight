@@ -79,6 +79,21 @@ class Orchestrator(BaseAgent):
             self.writer = Writer(config_path=config_path)
             self.verifier = Verifier(config_path=config_path)
 
+        # Each sub-agent's memory right after construction (its system prompt).
+        # process() restores it for every component: the orchestrator is reused
+        # across a whole repository, and without the reset each agent's message
+        # history grew by every earlier component's messages (slower requests,
+        # and the system prompt was eventually truncated away by the server).
+        self._initial_memories = {
+            name: getattr(self, name).memory
+            for name in ("reader", "searcher", "writer", "verifier") if hasattr(self, name)
+        }
+
+    def _reset_agent_memories(self) -> None:
+        """Give every sub-agent a fresh memory (only its system prompt)."""
+        for name, memory in self._initial_memories.items():
+            getattr(self, name).refresh_memory(memory)
+
     def _parse_verifier_response(self, response: str) -> Dict[str, Any]:
         """Parse the verifier's XML response into a structured format.
         
@@ -151,6 +166,8 @@ class Orchestrator(BaseAgent):
         self.visualizer.set_current_component(focal_component, file_path)
         # context should be reset to empty string
         self.context = ""
+        # agent memories too: no messages carried over from earlier components
+        self._reset_agent_memories()
         # Initialize attempt counters
         reader_search_attempts = 0
         verifier_rejection_count = 0

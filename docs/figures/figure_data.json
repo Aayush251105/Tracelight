@@ -1,0 +1,230 @@
+{
+  "funnel": [
+    [
+      "In the gold standard\n(implemented or partial, with code)",
+      90
+    ],
+    [
+      "Extracted by the SRS Agent",
+      90
+    ],
+    [
+      "Gold code among the\ntop-10 search candidates",
+      73
+    ],
+    [
+      "Gold code mapped\n(shown to the verifier)",
+      49
+    ],
+    [
+      "Correct verdict, 7B verifier",
+      16
+    ],
+    [
+      "Correct verdict, 14B verifier",
+      24
+    ]
+  ],
+  "search_mrr_by_channel": {
+    "Travel-Agency": {
+      "code_lexical": 0.589,
+      "code_vector": 0.5963,
+      "code_hybrid": 0.7053,
+      "doc_hybrid": 0.4106,
+      "all_hybrid": 0.7106
+    },
+    "Books-Recommender": {
+      "code_lexical": 0.7561,
+      "code_vector": 0.5376,
+      "code_hybrid": 0.631,
+      "doc_hybrid": 0.6111,
+      "all_hybrid": 0.7092
+    },
+    "Virtual-clinic": {
+      "code_lexical": 0.2667,
+      "code_vector": 0.2714,
+      "code_hybrid": 0.3123,
+      "doc_hybrid": 0.3563,
+      "all_hybrid": 0.3457
+    },
+    "ProClinic": {
+      "code_lexical": 0.4033,
+      "code_vector": 0.4952,
+      "code_hybrid": 0.5407,
+      "doc_hybrid": 0.3018,
+      "all_hybrid": 0.367
+    }
+  },
+  "confusion_v1_7b": [
+    [
+      14,
+      3,
+      29,
+      1
+    ],
+    [
+      2,
+      4,
+      41,
+      1
+    ],
+    [
+      0,
+      1,
+      11,
+      4
+    ]
+  ],
+  "confusion_14b_strict": [
+    [
+      26,
+      7,
+      8,
+      6
+    ],
+    [
+      5,
+      8,
+      21,
+      14
+    ],
+    [
+      1,
+      2,
+      6,
+      7
+    ]
+  ],
+  "errors_v1": {
+    "Travel-Agency": {
+      "verifier error": 6,
+      "mapping miss": 1,
+      "extraction miss": 1,
+      "retrieval miss": 1
+    },
+    "Books-Recommender": {
+      "verifier error": 13,
+      "mapping miss": 2,
+      "gold has no links": 1
+    },
+    "Virtual-clinic": {
+      "mapping miss": 15,
+      "verifier error": 12,
+      "retrieval miss": 10,
+      "gold has no links": 3,
+      "extraction miss": 4
+    },
+    "ProClinic": {
+      "retrieval miss": 5,
+      "mapping miss": 5,
+      "verifier error": 3
+    },
+    "All": {
+      "verifier error": 34,
+      "mapping miss": 23,
+      "extraction miss": 5,
+      "retrieval miss": 16,
+      "gold has no links": 4
+    }
+  },
+  "runtime_minutes": {
+    "Travel-Agency": {
+      "docstrings": 23.34,
+      "extract": 13.68,
+      "verify": 2.94,
+      "other": 0.48000000000000004,
+      "wall": 26.69,
+      "components": 44
+    },
+    "Books-Recommender": {
+      "docstrings": 28.55,
+      "extract": 16.95,
+      "verify": 4.24,
+      "other": 0.37,
+      "wall": 33.08,
+      "components": 53
+    },
+    "Virtual-clinic": {
+      "docstrings": 221.72,
+      "extract": 34.46,
+      "verify": 17.46,
+      "other": 0.58,
+      "wall": 274.29,
+      "components": 233
+    },
+    "ProClinic": {
+      "docstrings": 431.46,
+      "extract": 8.31,
+      "verify": 2.23,
+      "other": 0.23,
+      "wall": 433.87,
+      "components": 558
+    }
+  },
+  "verifier_benchmark": {
+    "qwen2.5-coder-7b": [
+      0.12264150943396226,
+      0.5957446808510638
+    ],
+    "qwen3-8b": [
+      0.25471698113207547,
+      0.9148936170212766
+    ],
+    "llama3.1-8b": [
+      0.3867924528301887,
+      0.9361702127659575
+    ],
+    "mistral-7b": [
+      0.44339622641509435,
+      0.8936170212765957
+    ],
+    "deepseek-coder-6.7b": [
+      0.9716981132075472,
+      0.9787234042553191
+    ],
+    "codegemma-7b": [
+      0.7169811320754716,
+      0.9574468085106383
+    ],
+    "codellama-7b": [
+      0.8113207547169812,
+      0.8723404255319149
+    ],
+    "yi-coder-9b": [
+      0.6698113207547169,
+      0.9787234042553191
+    ]
+  },
+  "verifier_experiment": {
+    "v1": {
+      "false_support": 0.03125,
+      "implemented_recall": 0.2978723404255319,
+      "macro_f1": 0.2713685703376425
+    },
+    "7b-behavioral": {
+      "false_support": 0.171875,
+      "implemented_recall": 0.5957446808510638,
+      "macro_f1": 0.3697474719968048
+    },
+    "14b-strict": {
+      "false_support": 0.09375,
+      "implemented_recall": 0.5531914893617021,
+      "macro_f1": 0.3798919373007236
+    },
+    "14b-behavioral": {
+      "false_support": 0.15625,
+      "implemented_recall": 0.6170212765957447,
+      "macro_f1": 0.4302483784211359
+    },
+    "qwen3-14b-strict": {
+      "false_support": 0.0,
+      "implemented_recall": 0.2765957446808511,
+      "macro_f1": 0.3111111111111111
+    },
+    "qwen3-14b-behavioral": {
+      "false_support": 0.09375,
+      "implemented_recall": 0.425531914893617,
+      "macro_f1": 0.3488670398193156
+    }
+  }
+}

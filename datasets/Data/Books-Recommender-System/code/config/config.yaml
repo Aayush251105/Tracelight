@@ -1,0 +1,31 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/dataset
+  source_URL: https://raw.githubusercontent.com/entbubs/Datasets/main/Book-Crossing.zip
+  local_data_file: artifacts/dataset/raw_data.zip
+  unzip_dir: artifacts/dataset/raw_data
+
+data_validation:
+  root_dir: artifacts/dataset
+  books_csv: artifacts/dataset/raw_data/BX-Books.csv
+  ratings_csv: artifacts/dataset/raw_data/BX-Book-Ratings.csv
+  clean_data_path: artifacts/dataset/clean_data.csv
+  final_rating_path: artifacts/serialized_objects/final_rating.pkl
+  min_user_ratings: 200
+  min_book_ratings: 50
+
+data_transformation:
+  root_dir: artifacts/serialized_objects
+  final_rating_path: artifacts/serialized_objects/final_rating.pkl
+  book_pivot_path: artifacts/serialized_objects/book_pivot.pkl
+  book_names_path: artifacts/serialized_objects/book_names.pkl
+  template_book_names_path: templates/book_names.pkl
+
+model_trainer:
+  root_dir: artifacts/trained_model
+  book_pivot_path: artifacts/serialized_objects/book_pivot.pkl
+  model_path: artifacts/trained_model/model.pkl
+  algorithm: brute
+  metric: cosine
+  n_neighbors: 6

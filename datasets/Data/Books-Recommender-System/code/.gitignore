@@ -1,0 +1,45 @@
+# Python cached files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environment files
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Build and distribution files
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data and Artifacts (except templates if small)
+artifacts/
+*.zip
+*.csv
+*.pkl
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store
+
+# Log files
+logs/
+*.log

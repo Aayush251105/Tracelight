@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Create Staff Account{% endblock %}
+
+{% block content %}
+<div class="pc-section" style="max-width: 800px; margin: 0 auto;">
+    <div style="margin-bottom: var(--pc-space-5);">
+        <h2 class="pc-h2" style="margin: 0;">Create New Staff Account</h2>
+        <p style="color: #6f8295; font-size: 14px; margin-top: 4px;">Only administrators can create staff users. Choose the role carefully before saving.</p>
+    </div>
+
+    <div class="pc-card">
+        <div class="pc-card-body" style="padding: 30px;">
+            {% if form.non_field_errors %}
+                <div class="pc-alert pc-alert--danger" style="margin-bottom: 24px;">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="pc-grid" style="gap: 20px;">
+                    <div class="pc-col-6">
+                        <label for="{{ form.first_name.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">First name</label>
+                        {{ form.first_name }}
+                    </div>
+                    <div class="pc-col-6">
+                        <label for="{{ form.last_name.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Last name</label>
+                        {{ form.last_name }}
+                    </div>
+
+                    <div class="pc-col-6">
+                        <label for="{{ form.username.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Username <span style="color: #dc2626;">*</span></label>
+                        {{ form.username }}
+                        {% if form.username.errors %}<div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.username.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="pc-col-6">
+                        <label for="{{ form.role.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Role <span style="color: #dc2626;">*</span></label>
+                        {{ form.role }}
+                    </div>
+
+                    <div class="pc-col-6">
+                        <label for="{{ form.email.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Email Address <span style="color: #dc2626;">*</span></label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.email.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="pc-col-6">
+                        <label for="{{ form.phone_number.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Phone number</label>
+                        {{ form.phone_number }}
+                    </div>
+
+                    <div class="pc-col-6">
+                        <label for="{{ form.password1.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Password <span style="color: #dc2626;">*</span></label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}<div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.password1.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="pc-col-6">
+                        <label for="{{ form.password2.id_for_label }}" style="display: block; font-size: 13px; font-weight: 600; color: #24323b; margin-bottom: 6px;">Confirm password <span style="color: #dc2626;">*</span></label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}<div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.password2.errors|striptags }}</div>{% endif %}
+                    </div>
+                </div>
+                
+                <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #e4eaf2; display: flex; justify-content: flex-end;">
+                    <a href="{% url 'dashboard' %}" class="pc-btn pc-btn--ghost" style="margin-right: 12px;">Cancel</a>
+                    <button type="submit" class="pc-btn pc-btn--primary">Create Staff Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="pc-card" style="margin-top: 40px; box-shadow: var(--pc-shadow-soft); border-color: #e4eaf2; border-radius: 16px;">
+        <div class="pc-card-head" style="padding: 20px 24px; border-bottom-color: #f0f4f8;">
+            <strong style="color: #24323b; font-size: 16px; letter-spacing: -0.2px;">Manage Staff Accounts</strong>
+        </div>
+        <div class="pc-table-wrap">
+            <table class="pc-table">
+                <thead>
+                    <tr>
+                        <th style="padding-top: 16px; padding-bottom: 16px; padding-left: 24px;">Name / Username</th>
+                        <th style="padding-top: 16px; padding-bottom: 16px;">Role</th>
+                        <th style="padding-top: 16px; padding-bottom: 16px;">Status</th>
+                        <th style="padding-top: 16px; padding-bottom: 16px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for staff in staff_list %}
+                    <tr>
+                        <td style="font-weight: 600; color: #24323b; padding: 18px 24px;">
+                            {{ staff.get_full_name|default:staff.username }}<br>
+                            <small style="color: #6f8295; font-weight: normal;">{{ staff.email }}</small>
+                        </td>
+                        <td style="padding: 18px 14px;">{{ staff.get_role_display }}</td>
+                        <td style="padding: 18px 14px;">
+                            {% if staff.is_active %}
+                                <span class="pc-chip pc-chip--confirmed" style="padding: 6px 12px;">Active</span>
+                            {% else %}
+                                <span class="pc-chip pc-chip--danger" style="padding: 6px 12px;">Deactivated</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 18px 14px;">
+                            {% if staff.is_active %}
+                            <form method="post" action="{% url 'deactivate_staff' staff.pk %}" style="margin: 0;" onsubmit="return confirm('Deactivate {{ staff.username }}? This action preserves records but prevents future log in.');">
+                                {% csrf_token %}
+                                <button type="submit" class="pc-btn pc-btn--danger" style="padding: 6px 14px; min-height: 32px; font-size: 12px; border-radius: 6px;">Deactivate</button>
+                            </form>
+                            {% else %}
+                            <form method="post" action="{% url 'reactivate_staff' staff.pk %}" style="margin: 0;" onsubmit="return confirm('Reactivate {{ staff.username }}? This will allow them to log in again.');">
+                                {% csrf_token %}
+                                <button type="submit" class="pc-btn pc-btn--primary" style="padding: 6px 14px; min-height: 32px; font-size: 12px; border-radius: 6px; background: #0ca789; border-color: #0ca789;">Reactivate</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #8e9aab; padding: 60px 20px;">No staff accounts found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for the django form fields to match design system since we are rendering the widget directly */
+    .pc-card-body form input[type="text"],
+    .pc-card-body form input[type="email"],
+    .pc-card-body form input[type="password"],
+    .pc-card-body form select {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 14px;
+        border: 1px solid #cbd4e1;
+        border-radius: 8px;
+        background: #fff;
+        color: #24323b;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pc-card-body form input:focus,
+    .pc-card-body form select:focus {
+        border-color: #0ca789;
+        box-shadow: 0 0 0 3px rgba(12, 167, 137, 0.15);
+        outline: none;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="pc-section">
+    <div style="margin-bottom: var(--pc-space-5);">
+        <h2 class="pc-h2" style="margin: 0;">New Prescription</h2>
+        <p class="pc-muted" style="margin-top: 4px;">Compose a new prescription for a patient</p>
+    </div>
+
+    <form method="post" id="rxForm">
+        {% csrf_token %}
+        <div class="pc-card" style="margin-bottom: var(--pc-space-5);">
+            <div class="pc-card-head" style="background: linear-gradient(135deg, #1e2f39, #24323b);">
+                <span style="color: #fff; font-weight: 600;">Prescription Context</span>
+            </div>
+            <div class="pc-card-body">
+                <div class="pc-grid">
+                    <div class="pc-col-6">
+                        <div class="pc-form-row">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <label class="pc-label">{{ form.patient.label }}</label>
+                                <a href="#" id="viewEhrLink" class="pc-hidden" target="_blank" style="font-size: 12px; color: #2c3e91; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                                    <i data-feather="external-link" style="width: 12px; height: 12px;"></i> View EHR & Lab Reports
+                                </a>
+                            </div>
+                            {{ form.patient }}
+                        </div>
+                    </div>
+                    <div class="pc-col-6">
+                        <div class="pc-form-row">
+                            <label class="pc-label">{{ form.appointment.label }}</label>
+                            {{ form.appointment }}
+                        </div>
+                    </div>
+                </div>
+                <div class="pc-form-row" style="margin-top: 16px;">
+                    <label class="pc-label">{{ form.notes.label }}</label>
+                    {{ form.notes }}
+                </div>
+            </div>
+        </div>
+
+        <div class="pc-card">
+            <div class="pc-card-head">
+                <strong style="color: #37485a;">Medicines</strong>
+            </div>
+            <div class="pc-card-body" style="padding: 0;">
+                {{ formset.management_form }}
+                <div class="pc-table-wrap">
+                    <table class="pc-table">
+                        <thead><tr><th>Medicine</th><th>Dosage</th><th>Instruction</th><th>Duration</th></tr></thead>
+                        <tbody id="medicine-table-body">
+                            {% for f in formset %}
+                            <tr>
+                                <td>{{ f.medicine_name }}</td>
+                                <td>{{ f.dosage }}</td>
+                                <td>{{ f.instructions }}</td>
+                                <td>{{ f.duration }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="pc-card-body" style="border-top: 1px solid #ebf0f6; display: flex; flex-direction: column; gap: 16px;">
+                <button type="button" class="pc-btn pc-btn--ghost" id="add-medicine-row" style="align-self: flex-start;">
+                    <i data-feather="plus" style="width: 16px; height: 16px;"></i> Add Medicine
+                </button>
+                <button type="submit" class="pc-btn pc-btn--primary" style="width: 100%;">Save & Issue Prescription</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<template id="medicine-empty-form-template">
+    <tr>
+        <td>{{ formset.empty_form.medicine_name }}</td>
+        <td>{{ formset.empty_form.dosage }}</td>
+        <td>{{ formset.empty_form.instructions }}</td>
+        <td>{{ formset.empty_form.duration }}</td>
+    </tr>
+</template>
+
+<script>
+    (function () {
+        const styleNewInputs = (container) => {
+            const formFields = container.querySelectorAll('input, select, textarea');
+            formFields.forEach(field => {
+                if (field.type === 'hidden' || field.type === 'submit') return;
+                if (field.tagName === 'SELECT') {
+                    if (!field.classList.contains('pc-select')) field.classList.add('pc-select');
+                } else if (field.tagName === 'TEXTAREA') {
+                    if (!field.classList.contains('pc-textarea')) field.classList.add('pc-textarea');
+                } else {
+                    if (!field.classList.contains('pc-input')) field.classList.add('pc-input');
+                }
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            styleNewInputs(document.getElementById('rxForm'));
+            feather.replace();
+
+            const patientSelect = document.getElementById('id_patient');
+            const ehrLink = document.getElementById('viewEhrLink');
+            
+            if (patientSelect && ehrLink) {
+                const updateLink = () => {
+                    const patientId = patientSelect.value;
+                    if (patientId) {
+                        ehrLink.href = `/patients/${patientId}/`;
+                        ehrLink.classList.remove('pc-hidden');
+                    } else {
+                        ehrLink.classList.add('pc-hidden');
+                    }
+                };
+                patientSelect.addEventListener('change', updateLink);
+                updateLink(); // Run on load in case a patient is pre-selected
+            }
+        });
+
+        var addButton = document.getElementById('add-medicine-row');
+        var tableBody = document.getElementById('medicine-table-body');
+        var template = document.getElementById('medicine-empty-form-template');
+        var totalFormsInput = document.getElementById('id_form-TOTAL_FORMS');
+        if (!addButton || !tableBody || !template || !totalFormsInput) {
+            return;
+        }
+
+        addButton.addEventListener('click', function () {
+            var formIndex = parseInt(totalFormsInput.value, 10);
+            var rowHtml = template.innerHTML.replace(/__prefix__/g, formIndex);
+            
+            // Insert the row
+            var tempDiv = document.createElement('table');
+            tempDiv.innerHTML = '<tbody>' + rowHtml + '</tbody>';
+            var newRow = tempDiv.querySelector('tr');
+            
+            tableBody.appendChild(newRow);
+            totalFormsInput.value = formIndex + 1;
+            
+            styleNewInputs(newRow);
+        });
+    })();
+</script>
+{% endblock %}

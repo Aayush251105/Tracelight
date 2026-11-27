@@ -1,0 +1,85 @@
+# Example configuration file for DocAgent
+# Copy this file to agent_config.yaml.  DocAgent uses Ollama locally by default.
+
+# LLM configuration for all agents
+llm:
+  # Local Ollama server (OpenAI-compatible endpoint)
+  type: "ollama"
+  api_key: "ollama"  # Required by the compatibility client; Ollama does not validate it.
+  api_base: "http://localhost:11434/v1/"
+  model: "qwen2.5-coder:7b"
+  temperature: 0.1
+  max_output_tokens: 4096
+  max_input_tokens: 100000  # Maximum number of tokens for input context
+  
+  # Optional remote OpenAI configuration
+  # type: "openai"
+  # api_key: "your-openai-api-key-here"
+  # model: "gpt-4o"  # Options: gpt-4o, gpt-4-turbo, gpt-3.5-turbo, etc.
+  # temperature: 0.1
+  # max_output_tokens: 4096
+  # max_input_tokens: 100000
+
+  # Optional remote Gemini configuration
+  # type: "gemini"
+  # api_key: "your-gemini-api-key-here"
+  # model: "gemini-1.5-pro"
+  # temperature: 0.1
+  # max_output_tokens: 4096
+  # max_input_tokens: 100000
+
+  # Optional HuggingFace configuration
+  # type: "huggingface"
+  # model: "codellama/CodeLlama-34b-Instruct-hf"
+  # api_base: "http://localhost:8000/v1"  # Local API endpoint
+  # api_key: "EMPTY"  # Can be empty for local models
+  # device: "cuda"  # Options: cuda, cpu
+  # torch_dtype: "float16"
+  # temperature: 0.1
+  # max_output_tokens: 4096
+  # max_input_tokens: 32000
+
+# Rate limit settings for different LLM providers
+# These are default values - adjust based on your specific API tier
+rate_limits:
+  # Ollama runs locally, so there is no API charge.  These limits prevent a
+  # multi-agent run from overwhelming a single local model server.
+  ollama:
+    requests_per_minute: 30
+    input_tokens_per_minute: 100000
+    output_tokens_per_minute: 30000
+    input_token_price_per_million: 0.0
+    output_token_price_per_million: 0.0
+
+  # OpenAI rate limits
+  openai:
+    requests_per_minute: 500
+    input_tokens_per_minute: 200000
+    output_tokens_per_minute: 100000
+    input_token_price_per_million: 0.15
+    output_token_price_per_million: 0.60
+
+  # Gemini rate limits
+  gemini:
+    requests_per_minute: 60
+    input_tokens_per_minute: 30000
+    output_tokens_per_minute: 10000
+    input_token_price_per_million: 0.125
+    output_token_price_per_million: 0.375
+
+# Flow control parameters
+flow_control:
+  max_reader_search_attempts: 2  # Maximum times reader can call searcher
+  max_verifier_rejections: 1     # Maximum times verifier can reject a docstring
+  status_sleep_time: 1           # Time to sleep between status updates (seconds)
+
+# Docstring generation options
+docstring_options:
+  overwrite_docstrings: false  # Whether to overwrite existing docstrings (default: false)
+
+# Perplexity API configuration (for web search capability)
+perplexity:
+  api_key: "your-perplexity-api-key-here"  # Replace with your actual Perplexity API key
+  model: "sonar"  # Default model
+  temperature: 0.1
+  max_output_tokens: 250

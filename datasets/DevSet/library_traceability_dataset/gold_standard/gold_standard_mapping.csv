@@ -1,0 +1,74 @@
+requirement_id,title,status,component_id,component_type,relevance,path,start_line,end_line,evidence
+FR-001,Maintain catalog,implemented,library_system.services.catalog.Catalog.__init__,method,primary,library_system/services/catalog.py,5,6,block:6-6
+FR-001,Maintain catalog,implemented,library_system.services.catalog.Catalog.all_books,method,primary,library_system/services/catalog.py,43,44,block:44-44
+FR-001,Maintain catalog,implemented,library_system.services.catalog.Catalog,class,supporting,library_system/services/catalog.py,4,44,
+FR-001,Maintain catalog,implemented,library_system.services.catalog.Catalog.add_book,method,supporting,library_system/services/catalog.py,8,16,block:15-15
+FR-002,Add a book,implemented,library_system.services.catalog.Catalog.add_book,method,primary,library_system/services/catalog.py,8,16,block:14-16
+FR-002,Add a book,implemented,library_system.models.book.Book.__init__,method,primary,library_system/models/book.py,5,17,block:6-11; block:16-17
+FR-002,Add a book,implemented,library_system.models.book.Book,class,supporting,library_system/models/book.py,4,40,
+FR-003,Merge copies for an existing ISBN,implemented,library_system.services.catalog.Catalog.add_book,method,primary,library_system/services/catalog.py,8,16,block:9-13
+FR-004,Remove a book,implemented,library_system.services.catalog.Catalog.remove_book,method,primary,library_system/services/catalog.py,18,22,block:20-22
+FR-004,Remove a book,implemented,library_system.services.catalog.Catalog.get_book,method,supporting,library_system/services/catalog.py,24,27,
+FR-005,Look up a book,implemented,library_system.services.catalog.Catalog.get_book,method,primary,library_system/services/catalog.py,24,27,
+FR-006,Search the catalog,implemented,library_system.services.catalog.Catalog.search,method,primary,library_system/services/catalog.py,29,35,
+FR-007,List available books,implemented,library_system.services.catalog.Catalog.list_available,method,primary,library_system/services/catalog.py,37,41,
+FR-007,List available books,implemented,library_system.models.book.Book.is_available,method,supporting,library_system/models/book.py,19,20,
+FR-032,Search by publication year,not_implemented,,,,,,,
+FR-036,Search by ISBN,partial,library_system.services.catalog.Catalog.search,method,primary,library_system/services/catalog.py,29,35,
+FR-008,Track copy availability,implemented,library_system.models.book.Book.checkout_copy,method,primary,library_system/models/book.py,22,25,
+FR-008,Track copy availability,implemented,library_system.models.book.Book.return_copy,method,primary,library_system/models/book.py,27,30,
+FR-008,Track copy availability,implemented,library_system.services.lending.LendingService.checkout,method,supporting,library_system/services/lending.py,21,32,block:28-28
+FR-008,Track copy availability,implemented,library_system.services.lending.LendingService.return_book,method,supporting,library_system/services/lending.py,34,44,block:39-39
+FR-009,Export a book record,implemented,library_system.models.book.Book.to_dict,method,primary,library_system/models/book.py,32,40,
+FR-010,Create a member,implemented,library_system.models.member.Member.__init__,method,primary,library_system/models/member.py,13,23,constant:EMAIL_PATTERN@3-3; constant:MEMBERSHIP_LIMITS@5-9
+FR-010,Create a member,implemented,library_system.models.member.Member,class,supporting,library_system/models/member.py,12,44,
+FR-011,Register members,implemented,library_system.services.lending.LendingService.register_member,method,primary,library_system/services/lending.py,15,19,
+FR-012,Borrowing limits,implemented,library_system.models.member.Member.borrow_limit,method,primary,library_system/models/member.py,25,26,constant:MEMBERSHIP_LIMITS@5-9
+FR-012,Borrowing limits,implemented,library_system.models.member.Member.can_borrow,method,supporting,library_system/models/member.py,28,31,block:31-31
+FR-013,Borrowing eligibility,implemented,library_system.models.member.Member.can_borrow,method,primary,library_system/models/member.py,28,31,
+FR-013,Borrowing eligibility,implemented,library_system.models.member.Member.borrow_limit,method,supporting,library_system/models/member.py,25,26,
+FR-014,Record fines,implemented,library_system.models.member.Member.add_fine,method,primary,library_system/models/member.py,33,36,
+FR-015,Pay fines,implemented,library_system.models.member.Member.pay_fine,method,primary,library_system/models/member.py,38,44,
+FR-033,Deactivate a member,not_implemented,,,,,,,
+FR-035,Payment history,partial,library_system.models.member.Member.pay_fine,method,primary,library_system/models/member.py,38,44,
+FR-016,Check out a book,implemented,library_system.services.lending.LendingService.checkout,method,primary,library_system/services/lending.py,21,32,
+FR-016,Check out a book,implemented,library_system.services.lending.LendingService.__init__,method,supporting,library_system/services/lending.py,9,13,block:13-13
+FR-016,Check out a book,implemented,library_system.models.loan.Loan.__init__,method,supporting,library_system/models/loan.py,8,15,block:12-12
+FR-016,Check out a book,implemented,library_system.models.member.Member.can_borrow,method,supporting,library_system/models/member.py,28,31,
+FR-016,Check out a book,implemented,library_system.services.lending.LendingService,class,supporting,library_system/services/lending.py,8,51,
+FR-016,Check out a book,implemented,library_system.models.loan.Loan,class,supporting,library_system/models/loan.py,7,37,
+FR-017,Loan period,implemented,library_system.models.loan.Loan.__init__,method,primary,library_system/models/loan.py,8,15,block:13-13; constant:LOAN_PERIOD_DAYS@3-3
+FR-018,One copy per title per member,implemented,library_system.services.lending.LendingService.checkout,method,primary,library_system/services/lending.py,21,32,block:26-27
+FR-019,Return a book,implemented,library_system.services.lending.LendingService.return_book,method,primary,library_system/services/lending.py,34,44,block:35-40
+FR-019,Return a book,implemented,library_system.models.loan.Loan.close,method,supporting,library_system/models/loan.py,36,37,
+FR-019,Return a book,implemented,library_system.models.loan.Loan.is_returned,method,supporting,library_system/models/loan.py,17,18,
+FR-019,Return a book,implemented,library_system.models.book.Book.return_copy,method,supporting,library_system/models/book.py,27,30,
+FR-020,Renew a loan,implemented,library_system.models.loan.Loan.renew,method,primary,library_system/models/loan.py,25,34,constant:MAX_RENEWALS@4-4; constant:LOAN_PERIOD_DAYS@3-3
+FR-020,Renew a loan,implemented,library_system.models.loan.Loan.is_returned,method,supporting,library_system/models/loan.py,17,18,
+FR-020,Renew a loan,implemented,library_system.models.loan.Loan.days_overdue,method,supporting,library_system/models/loan.py,20,23,
+FR-021,Overdue detection,implemented,library_system.models.loan.Loan.days_overdue,method,primary,library_system/models/loan.py,20,23,
+FR-021,Overdue detection,implemented,library_system.services.lending.LendingService.overdue_loans,method,primary,library_system/services/lending.py,46,51,
+FR-031,Due-date reminders,not_implemented,,,,,,,
+FR-034,Renewal eligibility,partial,library_system.models.loan.Loan.renew,method,primary,library_system/models/loan.py,25,34,block:26-31; constant:MAX_RENEWALS@4-4
+FR-022,Fine calculation,implemented,library_system.services.fines.calculate_fine,function,primary,library_system/services/fines.py,6,11,constant:DAILY_FINE_RATE@1-1; constant:MAX_FINE_PER_LOAN@2-2; constant:GRACE_PERIOD_DAYS@3-3
+FR-022,Fine calculation,implemented,library_system.models.loan.Loan.days_overdue,method,supporting,library_system/models/loan.py,20,23,
+FR-023,Charge fine on return,implemented,library_system.services.lending.LendingService.return_book,method,primary,library_system/services/lending.py,34,44,block:41-41; block:42-43; block:44-44
+FR-023,Charge fine on return,implemented,library_system.services.fines.calculate_fine,function,supporting,library_system/services/fines.py,6,11,
+FR-023,Charge fine on return,implemented,library_system.models.member.Member.add_fine,method,supporting,library_system/models/member.py,33,36,
+FR-024,Total outstanding fines,implemented,library_system.services.fines.total_outstanding,function,primary,library_system/services/fines.py,14,15,
+FR-025,Inventory summary,implemented,library_system.services.reports.inventory_report.inventory_summary,function,primary,library_system/services/reports/inventory_report.py,4,13,
+FR-025,Inventory summary,implemented,library_system.services.catalog.Catalog.all_books,method,supporting,library_system/services/catalog.py,43,44,
+FR-026,Titles per author,implemented,library_system.services.reports.inventory_report.books_by_author,function,primary,library_system/services/reports/inventory_report.py,16,18,
+FR-027,Member activity,implemented,library_system.services.reports.member_report.member_activity,function,primary,library_system/services/reports/member_report.py,4,16,
+FR-027,Member activity,implemented,library_system.models.member.Member.borrow_limit,method,supporting,library_system/models/member.py,25,26,
+FR-028,Overdue loans report,implemented,library_system.services.reports.member_report.overdue_report,function,primary,library_system/services/reports/member_report.py,19,31,
+FR-028,Overdue loans report,implemented,library_system.services.lending.LendingService.overdue_loans,method,supporting,library_system/services/lending.py,46,51,
+FR-028,Overdue loans report,implemented,library_system.services.fines.calculate_fine,function,supporting,library_system/services/fines.py,6,11,
+FR-028,Overdue loans report,implemented,library_system.models.loan.Loan.days_overdue,method,supporting,library_system/models/loan.py,20,23,
+FR-029,Fines summary,implemented,library_system.services.reports.member_report.fines_summary,function,primary,library_system/services/reports/member_report.py,34,40,
+FR-029,Fines summary,implemented,library_system.services.fines.total_outstanding,function,supporting,library_system/services/fines.py,14,15,
+FR-030,Demonstration scenario,implemented,library_system.main.build_demo_library,function,primary,library_system/main.py,10,18,
+FR-030,Demonstration scenario,implemented,library_system.main.run_demo,function,primary,library_system/main.py,21,30,
+NFR-001,Portability,cross_cutting,,,,,,,
+NFR-002,Storage,cross_cutting,,,,,,,
+NFR-003,Error reporting,cross_cutting,,,,,,,

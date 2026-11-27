@@ -1,0 +1,871 @@
+{
+  "dataset": "library_system",
+  "code_root": "codebase",
+  "line_numbering": "1-based, inclusive",
+  "requirements": [
+    {
+      "requirement_id": "FR-001",
+      "title": "Maintain catalog of books keyed by ISBN",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "class",
+          "class": "Catalog",
+          "function": null,
+          "symbol": "Catalog",
+          "start_line": 4,
+          "end_line": 44,
+          "anchor_text": "class Catalog:"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "__init__",
+          "symbol": "Catalog.__init__",
+          "start_line": 5,
+          "end_line": 6,
+          "anchor_text": "def __init__(self):"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "all_books",
+          "symbol": "Catalog.all_books",
+          "start_line": 43,
+          "end_line": 44,
+          "anchor_text": "def all_books(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-002",
+      "title": "Add a book with validated attributes",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "book.py",
+          "path": "library_system/models/book.py",
+          "element_type": "class",
+          "class": "Book",
+          "function": null,
+          "symbol": "Book",
+          "start_line": 4,
+          "end_line": 40,
+          "anchor_text": "class Book:"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "book.py",
+          "path": "library_system/models/book.py",
+          "element_type": "method",
+          "class": "Book",
+          "function": "__init__",
+          "symbol": "Book.__init__",
+          "start_line": 5,
+          "end_line": 17,
+          "anchor_text": "def __init__(self, isbn, title, author, year, copies=1):"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "add_book",
+          "symbol": "Catalog.add_book",
+          "start_line": 8,
+          "end_line": 16,
+          "anchor_text": "def add_book(self, isbn, title, author, year, copies=1):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-003",
+      "title": "Merge copies when an existing ISBN is added",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "block",
+          "class": "Catalog",
+          "function": "add_book",
+          "symbol": "Catalog.add_book",
+          "start_line": 9,
+          "end_line": 13,
+          "anchor_text": "if isbn in self._books:"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-004",
+      "title": "Remove a book only when no copies are on loan",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "remove_book",
+          "symbol": "Catalog.remove_book",
+          "start_line": 18,
+          "end_line": 22,
+          "anchor_text": "def remove_book(self, isbn):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-005",
+      "title": "Look up a book by ISBN",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "get_book",
+          "symbol": "Catalog.get_book",
+          "start_line": 24,
+          "end_line": 27,
+          "anchor_text": "def get_book(self, isbn):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-006",
+      "title": "Case-insensitive keyword search on title and author",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "search",
+          "symbol": "Catalog.search",
+          "start_line": 29,
+          "end_line": 35,
+          "anchor_text": "def search(self, keyword):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-007",
+      "title": "List available books sorted by title",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "catalog.py",
+          "path": "library_system/services/catalog.py",
+          "element_type": "method",
+          "class": "Catalog",
+          "function": "list_available",
+          "symbol": "Catalog.list_available",
+          "start_line": 37,
+          "end_line": 41,
+          "anchor_text": "def list_available(self):"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "book.py",
+          "path": "library_system/models/book.py",
+          "element_type": "method",
+          "class": "Book",
+          "function": "is_available",
+          "symbol": "Book.is_available",
+          "start_line": 19,
+          "end_line": 20,
+          "anchor_text": "def is_available(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-008",
+      "title": "Track available copies on checkout and return",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "book.py",
+          "path": "library_system/models/book.py",
+          "element_type": "method",
+          "class": "Book",
+          "function": "checkout_copy",
+          "symbol": "Book.checkout_copy",
+          "start_line": 22,
+          "end_line": 25,
+          "anchor_text": "def checkout_copy(self):"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "book.py",
+          "path": "library_system/models/book.py",
+          "element_type": "method",
+          "class": "Book",
+          "function": "return_copy",
+          "symbol": "Book.return_copy",
+          "start_line": 27,
+          "end_line": 30,
+          "anchor_text": "def return_copy(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-009",
+      "title": "Export book record as a dictionary",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "book.py",
+          "path": "library_system/models/book.py",
+          "element_type": "method",
+          "class": "Book",
+          "function": "to_dict",
+          "symbol": "Book.to_dict",
+          "start_line": 32,
+          "end_line": 40,
+          "anchor_text": "def to_dict(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-010",
+      "title": "Create a member with validated email and membership type",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "EMAIL_PATTERN",
+          "start_line": 3,
+          "end_line": 3,
+          "anchor_text": "EMAIL_PATTERN = re.compile(r\"^[\\w.+-]+@[\\w-]+\\.[\\w.]+$\")"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "class",
+          "class": "Member",
+          "function": null,
+          "symbol": "Member",
+          "start_line": 12,
+          "end_line": 44,
+          "anchor_text": "class Member:"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "method",
+          "class": "Member",
+          "function": "__init__",
+          "symbol": "Member.__init__",
+          "start_line": 13,
+          "end_line": 23,
+          "anchor_text": "def __init__(self, member_id, name, email, membership_type=\"standard\"):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-011",
+      "title": "Register members with unique IDs",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "method",
+          "class": "LendingService",
+          "function": "register_member",
+          "symbol": "LendingService.register_member",
+          "start_line": 15,
+          "end_line": 19,
+          "anchor_text": "def register_member(self, member):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-012",
+      "title": "Borrowing limit per membership type",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "MEMBERSHIP_LIMITS",
+          "start_line": 5,
+          "end_line": 9,
+          "anchor_text": "MEMBERSHIP_LIMITS = {"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "method",
+          "class": "Member",
+          "function": "borrow_limit",
+          "symbol": "Member.borrow_limit",
+          "start_line": 25,
+          "end_line": 26,
+          "anchor_text": "def borrow_limit(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-013",
+      "title": "Borrowing eligibility check",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "method",
+          "class": "Member",
+          "function": "can_borrow",
+          "symbol": "Member.can_borrow",
+          "start_line": 28,
+          "end_line": 31,
+          "anchor_text": "def can_borrow(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-014",
+      "title": "Record fines against a member",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "method",
+          "class": "Member",
+          "function": "add_fine",
+          "symbol": "Member.add_fine",
+          "start_line": 33,
+          "end_line": 36,
+          "anchor_text": "def add_fine(self, amount):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-015",
+      "title": "Pay outstanding fines",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "member.py",
+          "path": "library_system/models/member.py",
+          "element_type": "method",
+          "class": "Member",
+          "function": "pay_fine",
+          "symbol": "Member.pay_fine",
+          "start_line": 38,
+          "end_line": 44,
+          "anchor_text": "def pay_fine(self, amount):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-016",
+      "title": "Check out a book to a member",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "class",
+          "class": "LendingService",
+          "function": null,
+          "symbol": "LendingService",
+          "start_line": 8,
+          "end_line": 51,
+          "anchor_text": "class LendingService:"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "method",
+          "class": "LendingService",
+          "function": "__init__",
+          "symbol": "LendingService.__init__",
+          "start_line": 9,
+          "end_line": 13,
+          "anchor_text": "def __init__(self, catalog):"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "class",
+          "class": "Loan",
+          "function": null,
+          "symbol": "Loan",
+          "start_line": 7,
+          "end_line": 37,
+          "anchor_text": "class Loan:"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "method",
+          "class": "LendingService",
+          "function": "checkout",
+          "symbol": "LendingService.checkout",
+          "start_line": 21,
+          "end_line": 32,
+          "anchor_text": "def checkout(self, member_id, isbn, start_date=None):"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "method",
+          "class": "Loan",
+          "function": "__init__",
+          "symbol": "Loan.__init__",
+          "start_line": 8,
+          "end_line": 15,
+          "anchor_text": "def __init__(self, loan_id, book, member, start_date=None):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-017",
+      "title": "Fixed 14-day loan period",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "LOAN_PERIOD_DAYS",
+          "start_line": 3,
+          "end_line": 3,
+          "anchor_text": "LOAN_PERIOD_DAYS = 14"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "block",
+          "class": "Loan",
+          "function": "__init__",
+          "symbol": "Loan.__init__",
+          "start_line": 13,
+          "end_line": 13,
+          "anchor_text": "self.due_date = self.start_date + timedelta(days=LOAN_PERIOD_DAYS)"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-018",
+      "title": "Prevent borrowing two copies of the same title",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "block",
+          "class": "LendingService",
+          "function": "checkout",
+          "symbol": "LendingService.checkout",
+          "start_line": 26,
+          "end_line": 27,
+          "anchor_text": "if any(loan.book.isbn == isbn for loan in member.active_loans):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-019",
+      "title": "Return a borrowed book",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "method",
+          "class": "LendingService",
+          "function": "return_book",
+          "symbol": "LendingService.return_book",
+          "start_line": 34,
+          "end_line": 44,
+          "anchor_text": "def return_book(self, loan_id, returned_on=None):"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "method",
+          "class": "Loan",
+          "function": "is_returned",
+          "symbol": "Loan.is_returned",
+          "start_line": 17,
+          "end_line": 18,
+          "anchor_text": "def is_returned(self):"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "method",
+          "class": "Loan",
+          "function": "close",
+          "symbol": "Loan.close",
+          "start_line": 36,
+          "end_line": 37,
+          "anchor_text": "def close(self, returned_on=None):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-020",
+      "title": "Renew a loan",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "MAX_RENEWALS",
+          "start_line": 4,
+          "end_line": 4,
+          "anchor_text": "MAX_RENEWALS = 2"
+        },
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "method",
+          "class": "Loan",
+          "function": "renew",
+          "symbol": "Loan.renew",
+          "start_line": 25,
+          "end_line": 34,
+          "anchor_text": "def renew(self):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-021",
+      "title": "Determine overdue loans",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/models",
+          "file": "loan.py",
+          "path": "library_system/models/loan.py",
+          "element_type": "method",
+          "class": "Loan",
+          "function": "days_overdue",
+          "symbol": "Loan.days_overdue",
+          "start_line": 20,
+          "end_line": 23,
+          "anchor_text": "def days_overdue(self, as_of=None):"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "method",
+          "class": "LendingService",
+          "function": "overdue_loans",
+          "symbol": "LendingService.overdue_loans",
+          "start_line": 46,
+          "end_line": 51,
+          "anchor_text": "def overdue_loans(self, as_of=None):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-022",
+      "title": "Calculate overdue fine with grace period and cap",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "fines.py",
+          "path": "library_system/services/fines.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "DAILY_FINE_RATE",
+          "start_line": 1,
+          "end_line": 1,
+          "anchor_text": "DAILY_FINE_RATE = 0.50"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "fines.py",
+          "path": "library_system/services/fines.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "MAX_FINE_PER_LOAN",
+          "start_line": 2,
+          "end_line": 2,
+          "anchor_text": "MAX_FINE_PER_LOAN = 20.00"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "fines.py",
+          "path": "library_system/services/fines.py",
+          "element_type": "constant",
+          "class": null,
+          "function": null,
+          "symbol": "GRACE_PERIOD_DAYS",
+          "start_line": 3,
+          "end_line": 3,
+          "anchor_text": "GRACE_PERIOD_DAYS = 2"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "fines.py",
+          "path": "library_system/services/fines.py",
+          "element_type": "function",
+          "class": null,
+          "function": "calculate_fine",
+          "symbol": "calculate_fine",
+          "start_line": 6,
+          "end_line": 11,
+          "anchor_text": "def calculate_fine(loan, as_of=None):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-023",
+      "title": "Charge fine automatically on return",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "block",
+          "class": "LendingService",
+          "function": "return_book",
+          "symbol": "LendingService.return_book",
+          "start_line": 41,
+          "end_line": 41,
+          "anchor_text": "fine = calculate_fine(loan)"
+        },
+        {
+          "folder": "library_system/services",
+          "file": "lending.py",
+          "path": "library_system/services/lending.py",
+          "element_type": "block",
+          "class": "LendingService",
+          "function": "return_book",
+          "symbol": "LendingService.return_book",
+          "start_line": 42,
+          "end_line": 43,
+          "anchor_text": "if fine > 0:"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-024",
+      "title": "Total outstanding fines across members",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services",
+          "file": "fines.py",
+          "path": "library_system/services/fines.py",
+          "element_type": "function",
+          "class": null,
+          "function": "total_outstanding",
+          "symbol": "total_outstanding",
+          "start_line": 14,
+          "end_line": 15,
+          "anchor_text": "def total_outstanding(members):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-025",
+      "title": "Inventory summary report",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services/reports",
+          "file": "inventory_report.py",
+          "path": "library_system/services/reports/inventory_report.py",
+          "element_type": "function",
+          "class": null,
+          "function": "inventory_summary",
+          "symbol": "inventory_summary",
+          "start_line": 4,
+          "end_line": 13,
+          "anchor_text": "def inventory_summary(catalog):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-026",
+      "title": "Titles-per-author report",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services/reports",
+          "file": "inventory_report.py",
+          "path": "library_system/services/reports/inventory_report.py",
+          "element_type": "function",
+          "class": null,
+          "function": "books_by_author",
+          "symbol": "books_by_author",
+          "start_line": 16,
+          "end_line": 18,
+          "anchor_text": "def books_by_author(catalog):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-027",
+      "title": "Member activity report",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services/reports",
+          "file": "member_report.py",
+          "path": "library_system/services/reports/member_report.py",
+          "element_type": "function",
+          "class": null,
+          "function": "member_activity",
+          "symbol": "member_activity",
+          "start_line": 4,
+          "end_line": 16,
+          "anchor_text": "def member_activity(lending_service):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-028",
+      "title": "Overdue loans report with projected fines",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services/reports",
+          "file": "member_report.py",
+          "path": "library_system/services/reports/member_report.py",
+          "element_type": "function",
+          "class": null,
+          "function": "overdue_report",
+          "symbol": "overdue_report",
+          "start_line": 19,
+          "end_line": 31,
+          "anchor_text": "def overdue_report(lending_service, as_of=None):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-029",
+      "title": "Fines summary report",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system/services/reports",
+          "file": "member_report.py",
+          "path": "library_system/services/reports/member_report.py",
+          "element_type": "function",
+          "class": null,
+          "function": "fines_summary",
+          "symbol": "fines_summary",
+          "start_line": 34,
+          "end_line": 40,
+          "anchor_text": "def fines_summary(lending_service):"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FR-030",
+      "title": "Demonstration scenario",
+      "traceable": true,
+      "mappings": [
+        {
+          "folder": "library_system",
+          "file": "main.py",
+          "path": "library_system/main.py",
+          "element_type": "function",
+          "class": null,
+          "function": "build_demo_library",
+          "symbol": "build_demo_library",
+          "start_line": 10,
+          "end_line": 18,
+          "anchor_text": "def build_demo_library():"
+        },
+        {
+          "folder": "library_system",
+          "file": "main.py",
+          "path": "library_system/main.py",
+          "element_type": "function",
+          "class": null,
+          "function": "run_demo",
+          "symbol": "run_demo",
+          "start_line": 21,
+          "end_line": 30,
+          "anchor_text": "def run_demo():"
+        }
+      ]
+    },
+    {
+      "requirement_id": "NFR-001",
+      "title": "Standard library only, Python 3.8+",
+      "traceable": false,
+      "mappings": []
+    },
+    {
+      "requirement_id": "NFR-002",
+      "title": "In-memory storage, no persistence",
+      "traceable": false,
+      "mappings": []
+    },
+    {
+      "requirement_id": "NFR-003",
+      "title": "Errors reported via exceptions with descriptive messages",
+      "traceable": false,
+      "mappings": []
+    }
+  ]
+}

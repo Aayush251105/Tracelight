@@ -1,0 +1,57 @@
+requirement_id,requirement_title,folder,file,path,element_type,class,function,symbol,start_line,end_line,anchor_text
+FR-001,Maintain catalog of books keyed by ISBN,library_system/services,catalog.py,library_system/services/catalog.py,class,Catalog,,Catalog,4,44,class Catalog:
+FR-001,Maintain catalog of books keyed by ISBN,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,__init__,Catalog.__init__,5,6,def __init__(self):
+FR-001,Maintain catalog of books keyed by ISBN,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,all_books,Catalog.all_books,43,44,def all_books(self):
+FR-002,Add a book with validated attributes,library_system/models,book.py,library_system/models/book.py,class,Book,,Book,4,40,class Book:
+FR-002,Add a book with validated attributes,library_system/models,book.py,library_system/models/book.py,method,Book,__init__,Book.__init__,5,17,"def __init__(self, isbn, title, author, year, copies=1):"
+FR-002,Add a book with validated attributes,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,add_book,Catalog.add_book,8,16,"def add_book(self, isbn, title, author, year, copies=1):"
+FR-003,Merge copies when an existing ISBN is added,library_system/services,catalog.py,library_system/services/catalog.py,block,Catalog,add_book,Catalog.add_book,9,13,if isbn in self._books:
+FR-004,Remove a book only when no copies are on loan,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,remove_book,Catalog.remove_book,18,22,"def remove_book(self, isbn):"
+FR-005,Look up a book by ISBN,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,get_book,Catalog.get_book,24,27,"def get_book(self, isbn):"
+FR-006,Case-insensitive keyword search on title and author,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,search,Catalog.search,29,35,"def search(self, keyword):"
+FR-007,List available books sorted by title,library_system/services,catalog.py,library_system/services/catalog.py,method,Catalog,list_available,Catalog.list_available,37,41,def list_available(self):
+FR-007,List available books sorted by title,library_system/models,book.py,library_system/models/book.py,method,Book,is_available,Book.is_available,19,20,def is_available(self):
+FR-008,Track available copies on checkout and return,library_system/models,book.py,library_system/models/book.py,method,Book,checkout_copy,Book.checkout_copy,22,25,def checkout_copy(self):
+FR-008,Track available copies on checkout and return,library_system/models,book.py,library_system/models/book.py,method,Book,return_copy,Book.return_copy,27,30,def return_copy(self):
+FR-009,Export book record as a dictionary,library_system/models,book.py,library_system/models/book.py,method,Book,to_dict,Book.to_dict,32,40,def to_dict(self):
+FR-010,Create a member with validated email and membership type,library_system/models,member.py,library_system/models/member.py,constant,,,EMAIL_PATTERN,3,3,"EMAIL_PATTERN = re.compile(r""^[\w.+-]+@[\w-]+\.[\w.]+$"")"
+FR-010,Create a member with validated email and membership type,library_system/models,member.py,library_system/models/member.py,class,Member,,Member,12,44,class Member:
+FR-010,Create a member with validated email and membership type,library_system/models,member.py,library_system/models/member.py,method,Member,__init__,Member.__init__,13,23,"def __init__(self, member_id, name, email, membership_type=""standard""):"
+FR-011,Register members with unique IDs,library_system/services,lending.py,library_system/services/lending.py,method,LendingService,register_member,LendingService.register_member,15,19,"def register_member(self, member):"
+FR-012,Borrowing limit per membership type,library_system/models,member.py,library_system/models/member.py,constant,,,MEMBERSHIP_LIMITS,5,9,MEMBERSHIP_LIMITS = {
+FR-012,Borrowing limit per membership type,library_system/models,member.py,library_system/models/member.py,method,Member,borrow_limit,Member.borrow_limit,25,26,def borrow_limit(self):
+FR-013,Borrowing eligibility check,library_system/models,member.py,library_system/models/member.py,method,Member,can_borrow,Member.can_borrow,28,31,def can_borrow(self):
+FR-014,Record fines against a member,library_system/models,member.py,library_system/models/member.py,method,Member,add_fine,Member.add_fine,33,36,"def add_fine(self, amount):"
+FR-015,Pay outstanding fines,library_system/models,member.py,library_system/models/member.py,method,Member,pay_fine,Member.pay_fine,38,44,"def pay_fine(self, amount):"
+FR-016,Check out a book to a member,library_system/services,lending.py,library_system/services/lending.py,class,LendingService,,LendingService,8,51,class LendingService:
+FR-016,Check out a book to a member,library_system/services,lending.py,library_system/services/lending.py,method,LendingService,__init__,LendingService.__init__,9,13,"def __init__(self, catalog):"
+FR-016,Check out a book to a member,library_system/models,loan.py,library_system/models/loan.py,class,Loan,,Loan,7,37,class Loan:
+FR-016,Check out a book to a member,library_system/services,lending.py,library_system/services/lending.py,method,LendingService,checkout,LendingService.checkout,21,32,"def checkout(self, member_id, isbn, start_date=None):"
+FR-016,Check out a book to a member,library_system/models,loan.py,library_system/models/loan.py,method,Loan,__init__,Loan.__init__,8,15,"def __init__(self, loan_id, book, member, start_date=None):"
+FR-017,Fixed 14-day loan period,library_system/models,loan.py,library_system/models/loan.py,constant,,,LOAN_PERIOD_DAYS,3,3,LOAN_PERIOD_DAYS = 14
+FR-017,Fixed 14-day loan period,library_system/models,loan.py,library_system/models/loan.py,block,Loan,__init__,Loan.__init__,13,13,self.due_date = self.start_date + timedelta(days=LOAN_PERIOD_DAYS)
+FR-018,Prevent borrowing two copies of the same title,library_system/services,lending.py,library_system/services/lending.py,block,LendingService,checkout,LendingService.checkout,26,27,if any(loan.book.isbn == isbn for loan in member.active_loans):
+FR-019,Return a borrowed book,library_system/services,lending.py,library_system/services/lending.py,method,LendingService,return_book,LendingService.return_book,34,44,"def return_book(self, loan_id, returned_on=None):"
+FR-019,Return a borrowed book,library_system/models,loan.py,library_system/models/loan.py,method,Loan,is_returned,Loan.is_returned,17,18,def is_returned(self):
+FR-019,Return a borrowed book,library_system/models,loan.py,library_system/models/loan.py,method,Loan,close,Loan.close,36,37,"def close(self, returned_on=None):"
+FR-020,Renew a loan,library_system/models,loan.py,library_system/models/loan.py,constant,,,MAX_RENEWALS,4,4,MAX_RENEWALS = 2
+FR-020,Renew a loan,library_system/models,loan.py,library_system/models/loan.py,method,Loan,renew,Loan.renew,25,34,def renew(self):
+FR-021,Determine overdue loans,library_system/models,loan.py,library_system/models/loan.py,method,Loan,days_overdue,Loan.days_overdue,20,23,"def days_overdue(self, as_of=None):"
+FR-021,Determine overdue loans,library_system/services,lending.py,library_system/services/lending.py,method,LendingService,overdue_loans,LendingService.overdue_loans,46,51,"def overdue_loans(self, as_of=None):"
+FR-022,Calculate overdue fine with grace period and cap,library_system/services,fines.py,library_system/services/fines.py,constant,,,DAILY_FINE_RATE,1,1,DAILY_FINE_RATE = 0.50
+FR-022,Calculate overdue fine with grace period and cap,library_system/services,fines.py,library_system/services/fines.py,constant,,,MAX_FINE_PER_LOAN,2,2,MAX_FINE_PER_LOAN = 20.00
+FR-022,Calculate overdue fine with grace period and cap,library_system/services,fines.py,library_system/services/fines.py,constant,,,GRACE_PERIOD_DAYS,3,3,GRACE_PERIOD_DAYS = 2
+FR-022,Calculate overdue fine with grace period and cap,library_system/services,fines.py,library_system/services/fines.py,function,,calculate_fine,calculate_fine,6,11,"def calculate_fine(loan, as_of=None):"
+FR-023,Charge fine automatically on return,library_system/services,lending.py,library_system/services/lending.py,block,LendingService,return_book,LendingService.return_book,41,41,fine = calculate_fine(loan)
+FR-023,Charge fine automatically on return,library_system/services,lending.py,library_system/services/lending.py,block,LendingService,return_book,LendingService.return_book,42,43,if fine > 0:
+FR-024,Total outstanding fines across members,library_system/services,fines.py,library_system/services/fines.py,function,,total_outstanding,total_outstanding,14,15,def total_outstanding(members):
+FR-025,Inventory summary report,library_system/services/reports,inventory_report.py,library_system/services/reports/inventory_report.py,function,,inventory_summary,inventory_summary,4,13,def inventory_summary(catalog):
+FR-026,Titles-per-author report,library_system/services/reports,inventory_report.py,library_system/services/reports/inventory_report.py,function,,books_by_author,books_by_author,16,18,def books_by_author(catalog):
+FR-027,Member activity report,library_system/services/reports,member_report.py,library_system/services/reports/member_report.py,function,,member_activity,member_activity,4,16,def member_activity(lending_service):
+FR-028,Overdue loans report with projected fines,library_system/services/reports,member_report.py,library_system/services/reports/member_report.py,function,,overdue_report,overdue_report,19,31,"def overdue_report(lending_service, as_of=None):"
+FR-029,Fines summary report,library_system/services/reports,member_report.py,library_system/services/reports/member_report.py,function,,fines_summary,fines_summary,34,40,def fines_summary(lending_service):
+FR-030,Demonstration scenario,library_system,main.py,library_system/main.py,function,,build_demo_library,build_demo_library,10,18,def build_demo_library():
+FR-030,Demonstration scenario,library_system,main.py,library_system/main.py,function,,run_demo,run_demo,21,30,def run_demo():
+NFR-001,"Standard library only, Python 3.8+",,,,not_traceable,,,,,,
+NFR-002,"In-memory storage, no persistence",,,,not_traceable,,,,,,
+NFR-003,Errors reported via exceptions with descriptive messages,,,,not_traceable,,,,,,

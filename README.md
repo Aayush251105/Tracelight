@@ -65,7 +65,9 @@ Tracelight/
 │   └── final_tests/
 │       ├── v1/                   test results on 4 real code–SRS pairs
 │       └── exp_verifier/         verifier experiment (model × prompt)
-├── datasets/Data/                the 4 code–SRS pairs with their gold workbooks
+├── datasets/
+│   ├── DevSet/                   development set: a library system with SRS and gold standard
+│   └── Data/                     test set: the 4 code–SRS pairs with their gold workbooks
 └── docs/figures/                 the evaluation figures and the script that draws them
 ```
 
@@ -408,9 +410,14 @@ its database rows.
 
 The evaluation material is all in this repository:
 
-- **Dataset** (`datasets/Data/`): the 4 open-source Python projects, each with its SRS,
+- **Development set** (`datasets/DevSet/library_traceability_dataset/`): a small library
+  system with its SRS and a gold standard (39 requirements, 67 links). All design
+  decisions were made on it. Its `gold_standard/verify_mapping.py` checks the gold
+  against the code.
+- **Test set** (`datasets/Data/`): the 4 open-source Python projects, each with its SRS,
   the code at the annotated commit, and the manually annotated gold workbook. See
   `datasets/Data/readme.md` for the original repositories and credits.
+  `datasets/README.md` explains how the two sets are used.
 - **Model benchmark** (`TraceabilityApp/benchmark/`): how the default models were chosen.
 - **Final testing V1** (`TraceabilityApp/final_tests/v1/REPORT.md`): the 4 projects scored on:
   - extraction;

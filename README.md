@@ -5,11 +5,30 @@ and shows, for each requirement, which functions and classes implement it,
 and whether the code really does what the requirement says. Every model runs
 locally through [Ollama](https://ollama.com). No data leaves your machine.
 
+```mermaid
+flowchart LR
+    SRS["📄 SRS document<br/>PDF · DOCX · MD · TXT"] --> SA["🤖 SRS Agent<br/>extracts requirements"]
+    SA --> HR["🧑 Human review<br/>keep · edit · merge · discard"]
+    REPO["🐍 Python repository<br/>folder · ZIP · GitHub URL"] --> DA["🤖 DocAgent<br/>writes docstrings"]
+    DA --> CG["Code graph<br/>+ docstrings"]
+    HR --> DB[("PostgreSQL<br/>+ pgvector")]
+    CG --> DB
+    DB --> SE["🔎 Hybrid search<br/>6 channels, RRF"]
+    SE --> MA["Mapping<br/>direct + supporting links"]
+    MA --> VE["🤖 Verifier agent<br/>claims · cited lines"]
+    VE --> UI["📊 Results UI<br/>verdicts · evidence · report"]
+
+    classDef llm fill:#FCE9D2,stroke:#E69F00,color:#000
+    classDef det fill:#DCEBF7,stroke:#0072B2,color:#000
+    classDef human fill:#DDF1E8,stroke:#009E73,color:#000
+    classDef io fill:#F2F2F2,stroke:#7F7F7F,color:#000
+    class SA,DA,VE llm
+    class SE,MA,CG det
+    class HR,UI human
+    class SRS,REPO,DB io
 ```
-SRS (.pdf/.docx/.md/.txt) ─► SRS Agent ─► requirements ─┐
-                                                        ├─► human review ─► search ─► mapping ─► verifier ─► results UI
-Python repo (zip/folder/GitHub) ─► DocAgent ─► code graph + docstrings ┘
-```
+
+<sub>🤖 orange = LLM agent running locally in Ollama · blue = deterministic step (no LLM) · green = where a person is involved. The full architecture figure is in [`docs/figures/fig_architecture.png`](docs/figures/fig_architecture.png).</sub>
 
 What you get in the browser:
 - **Results**: one verdict per requirement: supported, partially supported, not supported, or not found.

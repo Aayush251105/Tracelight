@@ -22,10 +22,12 @@ What you get in the browser:
 
 ## 1. What the project is made of
 
-The project is **four Git repositories**. Clone them **side by side** in one
-parent folder; Tracelight finds the agents by these folder names.
+This repository contains **four components**, each in its own folder.
+Tracelight finds the agents by these folder names, so **do not rename them**.
+Each component was first developed in its own repository; those repositories
+are combined here with their full commit history.
 
-| Folder (must be named exactly this) | What it does | Repository |
+| Folder | What it does | Developed in |
 |---|---|---|
 | `DocAgent/` | writes docstrings for the code (multi-agent, [arXiv 2504.08725](https://arxiv.org/abs/2504.08725)) | https://github.com/Aayush251105/DocAgent_Major_Project |
 | `SRSAgent/` | extracts requirements from the SRS | https://github.com/Aayush251105/SRSAgent_Major_Project |
@@ -33,15 +35,19 @@ parent folder; Tracelight finds the agents by these folder names.
 | `TraceabilityApp/` | **Tracelight**: the pipeline runner, the FastAPI backend and the React frontend | https://github.com/Aayush251105/TraceabilityApp |
 
 ```
-Tracelight/                       ← any parent folder name
+Tracelight/
 ├── DocAgent/                     (own .venv)
 ├── SRSAgent/                     (own .venv)
 ├── SRS_to_code_traceability/     (.venv shared with the Tracelight backend)
-└── TraceabilityApp/
-    ├── backend/                  Python package "tracelight"
-    ├── frontend/                 React + Vite app
-    ├── benchmark/                model comparison used to pick the default models
-    └── final_tests/v1/           test results on 4 real code–SRS pairs
+├── TraceabilityApp/
+│   ├── backend/                  Python package "tracelight"
+│   ├── frontend/                 React + Vite app
+│   ├── benchmark/                model comparison used to pick the default models
+│   └── final_tests/
+│       ├── v1/                   test results on 4 real code–SRS pairs
+│       └── exp_verifier/         verifier experiment (model × prompt)
+├── datasets/Data/                the 4 code–SRS pairs with their gold workbooks
+└── docs/figures/                 the evaluation figures and the script that draws them
 ```
 
 Each Python project has **its own virtual environment**. Tracelight runs
@@ -79,7 +85,7 @@ never imports them.
 | GitHub token | **No**: Tracelight clones **public** repositories only. For a private repo, clone it yourself and use the *Folder* option | — |
 
 Passwords are read only from environment variables. Never write them into a
-file in the repositories.
+file in the repository.
 
 ---
 
@@ -89,17 +95,15 @@ Commands are shown for **Linux/macOS** (bash). Each block also gives the
 **Windows** (PowerShell) form where it differs. On Windows, a venv's Python is
 `.venv\Scripts\python.exe` instead of `.venv/bin/python`.
 
-### 3.1 Clone the four repositories
+### 3.1 Clone the repository
 
 ```bash
-mkdir Tracelight && cd Tracelight
-git clone https://github.com/Aayush251105/DocAgent_Major_Project.git  DocAgent
-git clone https://github.com/Aayush251105/SRSAgent_Major_Project.git  SRSAgent
-git clone https://github.com/nandhra702/SRS_to_code_traceability.git  SRS_to_code_traceability
-git clone https://github.com/Aayush251105/TraceabilityApp.git          TraceabilityApp
+git clone https://github.com/Aayush251105/Tracelight.git
+cd Tracelight
 ```
 
-The clones are on the `main` branch, which holds the released version.
+All the following commands are run from this `Tracelight` folder unless a
+step says otherwise.
 
 ### 3.2 PostgreSQL and pgvector
 
@@ -383,14 +387,21 @@ its database rows.
 
 ## 10. Evaluation results
 
-Two sets of results are in the repositories:
+The evaluation material is all in this repository:
 
+- **Dataset** (`datasets/Data/`): the 4 open-source Python projects, each with its SRS,
+  the code at the annotated commit, and the manually annotated gold workbook. See
+  `datasets/Data/readme.md` for the original repositories and credits.
 - **Model benchmark** (`TraceabilityApp/benchmark/`): how the default models were chosen.
-- **Final testing V1** (`TraceabilityApp/final_tests/v1/REPORT.md`): 4 open-source Python
-  projects with human-annotated gold links, scored on:
+- **Final testing V1** (`TraceabilityApp/final_tests/v1/REPORT.md`): the 4 projects scored on:
   - extraction;
   - search (MAP, MRR, R@k);
   - mapping (P/R/F1/F2);
   - verification (accuracy, κ, false-support rate, implemented recall).
 
   The scripts (`gold_v2.py`, `run_v1.py`, `score_v1.py`) rerun the whole evaluation.
+- **Verifier experiment** (`TraceabilityApp/final_tests/exp_verifier/REPORT.md`): three
+  verifier models × two prompts on the same runs. It selected `qwen2.5-coder:14b`, the
+  current default verifier.
+- **Figures** (`docs/figures/`): every evaluation chart, drawn from the result files by
+  `make_figures.py`.

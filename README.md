@@ -7,16 +7,16 @@ locally through [Ollama](https://ollama.com). No data leaves your machine.
 
 ```mermaid
 flowchart LR
-    SRS["📄 SRS document<br/>PDF · DOCX · MD · TXT"] --> SA["🤖 SRS Agent<br/>extracts requirements"]
-    SA --> HR["🧑 Human review<br/>keep · edit · merge · discard"]
-    REPO["🐍 Python repository<br/>folder · ZIP · GitHub URL"] --> DA["🤖 DocAgent<br/>writes docstrings"]
+    SRS["SRS document<br/>PDF · DOCX · MD · TXT"] --> SA["SRS Agent<br/>extracts requirements"]
+    SA --> HR["Human review<br/>keep · edit · merge · discard"]
+    REPO["Python repository<br/>folder · ZIP · GitHub URL"] --> DA["DocAgent<br/>writes docstrings"]
     DA --> CG["Code graph<br/>+ docstrings"]
     HR --> DB[("PostgreSQL<br/>+ pgvector")]
     CG --> DB
-    DB --> SE["🔎 Hybrid search<br/>6 channels, RRF"]
+    DB --> SE["Hybrid search<br/>6 channels, RRF"]
     SE --> MA["Mapping<br/>direct + supporting links"]
-    MA --> VE["🤖 Verifier agent<br/>claims · cited lines"]
-    VE --> UI["📊 Results UI<br/>verdicts · evidence · report"]
+    MA --> VE["Verifier agent<br/>claims · cited lines"]
+    VE --> UI["Results UI<br/>verdicts · evidence · report"]
 
     classDef llm fill:#FCE9D2,stroke:#E69F00,color:#000
     classDef det fill:#DCEBF7,stroke:#0072B2,color:#000
@@ -28,7 +28,7 @@ flowchart LR
     class SRS,REPO,DB io
 ```
 
-<sub>🤖 orange = LLM agent running locally in Ollama · blue = deterministic step (no LLM) · green = where a person is involved. The full architecture figure is in [`docs/figures/fig_architecture.png`](docs/figures/fig_architecture.png).</sub>
+<sub>Orange = LLM agent running locally in Ollama · blue = deterministic step (no LLM) · green = where a person is involved. The full architecture figure is in [`docs/figures/fig_architecture.png`](docs/figures/fig_architecture.png).</sub>
 
 What you get in the browser:
 - **Results**: one verdict per requirement: supported, partially supported, not supported, or not found.
